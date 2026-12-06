@@ -1,4 +1,4 @@
-﻿<!DOCTYPE html>
+<!DOCTYPE html>
 <html lang="en">
 <head>
   <meta charset="UTF-8">
@@ -7,32 +7,138 @@
   <style>
     * { margin: 0; padding: 0; box-sizing: border-box; }
     body { background: #000; color: #fff; font-family: Arial, sans-serif; }
-    nav { display: flex; justify-content: space-between; align-items: center; padding: 18px 40px; border-bottom: 1px solid #222; position: sticky; top: 0; background: rgba(0,0,0,0.95); z-index: 50; }
-    .logo { font-size: 24px; font-weight: 900; text-decoration: none; color: white; }
+
+    nav {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      padding: 18px 40px;
+      border-bottom: 1px solid #222;
+      position: sticky;
+      top: 0;
+      background: rgba(0,0,0,0.95);
+      z-index: 50;
+    }
+    .logo {
+      font-size: 24px;
+      font-weight: 900;
+      text-decoration: none;
+      color: white;
+    }
     .logo span { color: #ef4444; }
-    .nav-links { display: flex; gap: 25px; align-items: center; }
-    .nav-links a { color: #ccc; text-decoration: none; font-size: 15px; }
+    .nav-links a {
+      color: #ccc;
+      text-decoration: none;
+      margin-left: 25px;
+      font-size: 15px;
+    }
     .nav-links a:hover { color: #ef4444; }
-    .register { background: #ef4444; color: white !important; padding: 7px 16px; border-radius: 50px; }
-    .container { max-width: 1200px; margin: 0 auto; padding: 50px 20px; }
-    h1 { font-size: 36px; margin-bottom: 10px; }
-    .subtitle { color: #aaa; margin-bottom: 40px; }
-    .grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(280px, 1fr)); gap: 25px; }
-    .card { background: #111; border-radius: 16px; overflow: hidden; transition: 0.3s; }
-    .card:hover { transform: translateY(-8px); }
-    .card img { width: 100%; height: 200px; object-fit: cover; }
-    .card-body { padding: 20px; }
-    .card h3 { font-size: 22px; margin-bottom: 6px; }
-    .card p { color: #aaa; font-size: 14px; margin-bottom: 12px; }
-    .price { font-size: 22px; font-weight: bold; margin-bottom: 15px; }
-    .btn { display: block; text-align: center; padding: 12px; border-radius: 50px; text-decoration: none; font-weight: bold; background: #ef4444; color: white; }
-    .btn:hover { background: #dc2626; }
-    .reserve { background: #333; }
-    footer { text-align: center; padding: 30px; color: #666; border-top: 1px solid #222; margin-top: 60px; }
-    @media (max-width: 768px) { .nav-links { display: none; } }
+    .register {
+      background: #ef4444;
+      color: white !important;
+      padding: 7px 16px;
+      border-radius: 50px;
+    }
+
+    .container {
+      max-width: 1200px;
+      margin: 0 auto;
+      padding: 50px 20px;
+    }
+
+    .page-title {
+      text-align: center;
+      margin-bottom: 50px;
+    }
+    .page-title h1 {
+      font-size: 36px;
+      margin-bottom: 10px;
+    }
+    .page-title p {
+      color: #aaa;
+    }
+
+    .cars-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+      gap: 30px;
+    }
+
+    .card {
+      background: #111;
+      border-radius: 16px;
+      overflow: hidden;
+      border: 1px solid #222;
+      transition: transform 0.3s, border-color 0.3s;
+    }
+    .card:hover {
+      transform: translateY(-8px);
+      border-color: #ef4444;
+    }
+    .card img {
+      width: 100%;
+      height: 200px;
+      object-fit: cover;
+    }
+    .card-content {
+      padding: 20px;
+    }
+    .card h3 {
+      font-size: 22px;
+      margin-bottom: 8px;
+    }
+    .card .price {
+      font-size: 20px;
+      font-weight: bold;
+      color: #ef4444;
+      margin-bottom: 15px;
+    }
+    .card .badge {
+      display: inline-block;
+      padding: 4px 12px;
+      border-radius: 20px;
+      font-size: 12px;
+      margin-bottom: 15px;
+    }
+    .badge-green { background: #166534; color: #86efac; }
+    .badge-yellow { background: #854d0e; color: #fde047; }
+    .badge-red { background: #7f1d1d; color: #fca5a5; }
+
+    .btn {
+      display: block;
+      text-align: center;
+      padding: 12px;
+      border-radius: 50px;
+      text-decoration: none;
+      font-weight: bold;
+      background: #ef4444;
+      color: white;
+    }
+    .btn:hover {
+      background: #dc2626;
+    }
+    .btn-outline {
+      background: transparent;
+      border: 1px solid #ef4444;
+      color: #ef4444;
+    }
+
+    footer {
+      text-align: center;
+      padding: 30px;
+      color: #666;
+      font-size: 14px;
+      border-top: 1px solid #222;
+      margin-top: 60px;
+    }
+
+    @media (max-width: 768px) {
+      .nav-links { display: none; }
+    }
   </style>
 </head>
 <body>
+
   <nav>
     <a href="index.html" class="logo"><span>T</span>esla Hub</a>
     <div class="nav-links">
@@ -45,16 +151,19 @@
   </nav>
 
   <div class="container">
-    <h1>Our Inventory</h1>
-    <p class="subtitle">Explore available Tesla models</p>
+    <div class="page-title">
+      <h1>Our Inventory</h1>
+      <p>Browse available Tesla models</p>
+    </div>
 
-    <div class="grid">
+    <div class="cars-grid">
+
       <!-- Model 3 -->
       <div class="card">
-        <img src="https://images.unsplash.com/photo-1560958089-b8a1929cea89?auto=format&fit=crop&w=1000&q=80" alt="Model 3">
-        <div class="card-body">
+        <img src="https://images.unsplash.com/photo-1560958089-b8a1929cea89?auto=format&fit=crop&w=800&q=80" alt="Model 3">
+        <div class="card-content">
+          <span class="badge badge-green">Available</span>
           <h3>Model 3</h3>
-          <p>Highland • Efficient & Sporty</p>
           <div class="price">$18,999</div>
           <a href="model-3.html" class="btn">View Details</a>
         </div>
@@ -63,9 +172,9 @@
       <!-- Model Y -->
       <div class="card">
         <img src="https://images.carexpert.com.au/resize/960/-/cms/v1/media/2023-01-2022-tesla-model-y-maric-10.jpg" alt="Model Y">
-        <div class="card-body">
+        <div class="card-content">
+          <span class="badge badge-green">Available</span>
           <h3>Model Y</h3>
-          <p>Long Range • Family SUV</p>
           <div class="price">$23,999</div>
           <a href="details.html" class="btn">View Details</a>
         </div>
@@ -73,10 +182,10 @@
 
       <!-- Model X -->
       <div class="card">
-        <img src="https://hips.hearstapps.com/hmg-prod/images/2026-tesla-model-x-183-690cc6459b5f7.jpg?crop=0.826xw:0.619xh;0.0717xw,0.220xh&resize=1200:*" alt="Model X">
-        <div class="card-body">
+        <img src="https://hips.hearstapps.com/hmg-prod/images/2026-tesla-model-x-101-68f6644a1f0c6.jpg?crop=0.8xw:0.6xh;0.1xw,0.2xh&resize=1200:*" alt="Model X">
+        <div class="card-content">
+          <span class="badge badge-green">Available</span>
           <h3>Model X</h3>
-          <p>Falcon Wing Doors</p>
           <div class="price">$29,999</div>
           <a href="model-x.html" class="btn">View Details</a>
         </div>
@@ -85,54 +194,31 @@
       <!-- Model S -->
       <div class="card">
         <img src="https://upload.wikimedia.org/wikipedia/commons/thumb/b/b6/2021_Tesla_Model_S_P2_Long_Range_front_right_view.jpg/1280px-2021_Tesla_Model_S_P2_Long_Range_front_right_view.jpg" alt="Model S">
-        <div class="card-body">
+        <div class="card-content">
+          <span class="badge badge-yellow">Discontinued</span>
           <h3>Model S</h3>
-          <p>Plaid • Discontinued</p>
           <div class="price">$26,999</div>
           <a href="model-s.html" class="btn">View Details</a>
         </div>
       </div>
 
-      <!-- Roadster -->
+      <!-- Flying Roadster -->
       <div class="card">
-        <img src="https://hips.hearstapps.com/hmg-prod/images/07c32cea-cc83-40d2-96de-c3c62d3c5ec8.jpg?crop=0.541xw:0.406xh;0.23xw,0.37xh&resize=1200:*" alt="Roadster">
-        <div class="card-body">
+        <img src="https://hips.hearstapps.com/hmg-prod/images/07c32cea-cc83-40d2-96de-c3c62d3c5ec8.jpg" alt="Flying Roadster">
+        <div class="card-content">
+          <span class="badge badge-red">Reservation Only</span>
           <h3>Flying Roadster</h3>
-          <p>Reservation Only</p>
           <div class="price">$49,999</div>
-          <a href="roadster.html" class="btn reserve">Reserve Now</a>
+          <a href="roadster.html" class="btn btn-outline">Reserve Now</a>
         </div>
       </div>
+
     </div>
   </div>
 
-  <footer>© 2026 Tesla Hub</footer>
-  <!--Start of Tawk.to Script-->
-<script type="text/javascript">
-var Tawk_API=Tawk_API||{}, Tawk_LoadStart=new Date();
-(function(){
-var s1=document.createElement("script"),s0=document.getElementsByTagName("script")[0];
-s1.async=true;
-s1.src='https://embed.tawk.to/6afb90a4e1ebcd3cc546c1a9/1k7jaq1hq';
-s1.charset='UTF-8';
-s1.setAttribute('crossorigin','*');
-s0.parentNode.insertBefore(s1,s0);
-})();
-</script>
-<!--End of Tawk.to Script-->
-</body><!-- Loading Screen -->
-<div id="loader" style="position:fixed;top:0;left:0;width:100%;height:100%;background:#000;display:flex;justify-content:center;align-items:center;z-index:9999;transition:opacity 0.4s ease;">
-  <div style="width:50px;height:50px;border:4px solid #333;border-top:4px solid #ef4444;border-radius:50%;animation:spin 0.8s linear infinite;"></div>
-</div>
+  <footer>
+    © 2026 Tesla Hub
+  </footer>
 
-<style>
-  @keyframes spin { to { transform: rotate(360deg); } }
-  .hidden { opacity: 0; pointer-events: none; }
-</style>
-
-<script>
-  window.addEventListener('load', function() {
-    document.getElementById('loader').classList.add('hidden');
-  });
-</script>
+</body>
 </html>
